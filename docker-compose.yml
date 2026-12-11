@@ -1,0 +1,28 @@
+# Optional local stack. HexaVerse runs fine without Docker: point DATABASE_URL at any Postgres 14+.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hexa
+      POSTGRES_PASSWORD: hexa
+      POSTGRES_DB: hexaverse
+    ports: ["5432:5432"]
+    volumes: [hexaverse-db:/var/lib/postgresql/data]
+  mail:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]   # SMTP on 1025, web inbox on http://localhost:8025
+  app:
+    build: .
+    depends_on: [db]
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://hexa:hexa@db:5432/hexaverse
+      DIRECT_URL: postgresql://hexa:hexa@db:5432/hexaverse
+      APP_URL: http://localhost:3000
+      APP_SECRET: change-me-to-a-long-random-string-0123456789
+      DEMO_MODE: "true"
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      CRON_SECRET: local-cron
+volumes:
+  hexaverse-db:
