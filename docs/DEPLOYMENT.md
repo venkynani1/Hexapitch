@@ -48,7 +48,7 @@ It prints a single-use activation link (valid 24 hours). Open it, set a password
 
 ## 5. Demo / staging environment
 
-For a demo deployment, set `DEMO_MODE=true` and run `npm run db:seed` against its database. Keep demo and production databases separate.
+For a demo deployment, set `DEMO_MODE=true` and either run `npm run db:seed` against its database or, once deployed, call `POST /api/cron/seed` with `Authorization: Bearer $CRON_SECRET` (runs next to the database; refuses if any non-demo account exists). Keep demo and production databases separate.
 
 ## 6. Local development without admin rights
 
