@@ -2,7 +2,7 @@
   "name": "hexaverse",
   "version": "0.1.0",
   "private": true,
-  "description": "HexaVerse | Segue Edition — pre-onboarding engagement platform for Hexaware Segue candidates",
+  "description": "HexaVerse | Segue Edition \u2014 pre-onboarding engagement platform for Hexaware Segue candidates",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:e2e": "vitest run tests/e2e",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && prisma migrate deploy && node scripts/maybe-seed.mjs && next build"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
