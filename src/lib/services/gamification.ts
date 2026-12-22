@@ -51,7 +51,7 @@ export async function awardXp(g: Grant, db?: Tx): Promise<{ applied: boolean; le
         await notify(g.userId, { kind: "ACHIEVEMENT", title: `${season.name}: Tier ${tier} unlocked!`, body: tiers.find((t) => t.tier === tier)?.reward, link: "/app/journey" }, tx);
       }
     }
-    const levels = await getConfig("levels");
+    const levels = await getConfig("levels", tx);
     const before = levelFor(profile.xp, levels);
     const after = levelFor(updated.xp, levels);
     if (after.index > before.index) {

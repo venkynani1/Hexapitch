@@ -1,5 +1,5 @@
 import type { Prisma } from "@prisma/client";
-import { prisma } from "./db";
+import { prisma, type Tx } from "./db";
 
 export const DEFAULT_CONFIG = {
   branding: {
@@ -48,8 +48,9 @@ export const DEFAULT_CONFIG = {
 export type PlatformConfig = typeof DEFAULT_CONFIG;
 export type ConfigKey = keyof PlatformConfig;
 
-export async function getConfig<K extends ConfigKey>(key: K): Promise<PlatformConfig[K]> {
-  const row = await prisma.platformConfig.findUnique({ where: { key } });
+/** Inside a transaction, always pass `tx`: serverless instances hold one connection, so a second one would deadlock. */
+export async function getConfig<K extends ConfigKey>(key: K, db: Tx = prisma): Promise<PlatformConfig[K]> {
+  const row = await db.platformConfig.findUnique({ where: { key } });
   if (!row) return DEFAULT_CONFIG[key];
   const def = DEFAULT_CONFIG[key];
   return (Array.isArray(def) ? row.value : { ...(def as object), ...(row.value as object) }) as PlatformConfig[K];
