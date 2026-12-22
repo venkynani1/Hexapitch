@@ -17,7 +17,7 @@ Create a Postgres 14+ database. With a connection pooler (Neon, Supabase), set:
 4. Apply migrations once from your machine or a CI step: `DATABASE_URL=… DIRECT_URL=… npx prisma migrate deploy`.
 5. Create the first Super Admin (see below).
 
-`vercel.json` registers a cron job that calls `/api/cron` every 5 minutes. Vercel sends `Authorization: Bearer $CRON_SECRET` automatically when `CRON_SECRET` is set.
+`vercel.json` registers a daily cron job (the Hobby-plan limit) that calls `/api/cron`; on Pro you can change it to `*/5 * * * *`. Normal site traffic also runs the same scheduled work at most every 5 minutes, so reminders and scheduled announcements stay timely either way. Vercel sends `Authorization: Bearer $CRON_SECRET` automatically when `CRON_SECRET` is set.
 
 ## 3. Environment variables
 

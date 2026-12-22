@@ -4,7 +4,7 @@ import { safeEqual } from "@/lib/crypto";
 import { runActivityAutomation } from "@/lib/services/activities";
 import { runScheduledAnnouncements } from "@/lib/services/announcements";
 
-/** Background jobs: scheduled announcements, registration windows and reminders. Called by Vercel Cron every 5 minutes. */
+/** Background jobs: scheduled announcements, registration windows and reminders. Called by Vercel Cron (daily on Hobby plans); site traffic also triggers it every 5 minutes via maybeRunAutomation. */
 export async function GET(req: NextRequest) {
   const auth = req.headers.get("authorization") ?? "";
   if (!env.cronSecret || !safeEqual(auth, `Bearer ${env.cronSecret}`)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
